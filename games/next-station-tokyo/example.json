@@ -1,0 +1,28 @@
+{
+  "game": "next-station-tokyo",
+  "variants": [],
+  "date": "2026-07-01",
+  "player_count": 3,
+  "winners": [2],
+  "notes": "Tight game — stamps on the Yamanote loop made the difference.",
+  "players": [
+    {
+      "name": "Alex",
+      "end_state": {
+        "score": 42
+      }
+    },
+    {
+      "name": "Bea",
+      "end_state": {
+        "score": 38
+      }
+    },
+    {
+      "name": "Cam",
+      "end_state": {
+        "score": 51
+      }
+    }
+  ]
+}
