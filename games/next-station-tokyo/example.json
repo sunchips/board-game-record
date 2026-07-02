@@ -9,19 +9,31 @@
     {
       "name": "Alex",
       "end_state": {
-        "score": 42
+        "line_score": 55,
+        "tourist_stamps": 12,
+        "green_loop_penalty": 15,
+        "interchange_score": 10,
+        "score": 62
       }
     },
     {
       "name": "Bea",
       "end_state": {
-        "score": 38
+        "line_score": 48,
+        "tourist_stamps": 18,
+        "green_loop_penalty": 9,
+        "interchange_score": 5,
+        "score": 62
       }
     },
     {
       "name": "Cam",
       "end_state": {
-        "score": 51
+        "line_score": 75,
+        "tourist_stamps": 20,
+        "green_loop_penalty": 9,
+        "interchange_score": 15,
+        "score": 101
       }
     }
   ]

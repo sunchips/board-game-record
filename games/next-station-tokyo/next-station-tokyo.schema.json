@@ -8,11 +8,19 @@
           "end_state": {
             "propertyNames": {
               "enum": [
+                "line_score",
+                "tourist_stamps",
+                "green_loop_penalty",
+                "interchange_score",
                 "score"
               ]
             },
             "properties": {
-              "score": { "type": "integer", "minimum": 0 }
+              "line_score": { "type": "integer", "minimum": 0 },
+              "tourist_stamps": { "type": "integer", "minimum": 0 },
+              "green_loop_penalty": { "type": "integer", "minimum": 0, "maximum": 24 },
+              "interchange_score": { "type": "integer", "minimum": 0 },
+              "score": { "type": "integer" }
             }
           }
         }
