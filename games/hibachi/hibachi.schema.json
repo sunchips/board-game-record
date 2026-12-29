@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Hibachi — Base",
+  "x-year-published": 2021,
   "properties": {
     "players": {
       "items": {
