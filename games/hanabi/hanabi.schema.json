@@ -1,6 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Hanabi — Base",
+  "x-year-published": 2010,
+  "x-cooperative": true,
+  "x-field-labels": {
+    "firework_red": "Red Firework",
+    "firework_yellow": "Yellow Firework",
+    "firework_green": "Green Firework",
+    "firework_blue": "Blue Firework",
+    "firework_white": "White Firework"
+  },
   "properties": {
     "players": {
       "items": {
