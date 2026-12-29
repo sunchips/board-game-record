@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Petiquette — Base",
+  "x-year-published": 2025,
   "properties": {
     "players": {
       "items": {
