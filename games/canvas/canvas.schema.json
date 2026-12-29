@@ -1,6 +1,207 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Canvas — Base",
+  "x-year-published": 2021,
+  "x-required-variant-count": 4,
+  "x-field-labels": {
+    "painting_1_scored": "Scored",
+    "painting_1_red": "Red",
+    "painting_1_green": "Green",
+    "painting_1_blue": "Blue",
+    "painting_1_purple": "Purple",
+    "painting_1_silver": "Silver",
+    "painting_1_hue": "Hue",
+    "painting_1_tone": "Tone",
+    "painting_1_texture": "Texture",
+    "painting_1_shape": "Shape",
+    "painting_2_scored": "Scored",
+    "painting_2_red": "Red",
+    "painting_2_green": "Green",
+    "painting_2_blue": "Blue",
+    "painting_2_purple": "Purple",
+    "painting_2_silver": "Silver",
+    "painting_2_hue": "Hue",
+    "painting_2_tone": "Tone",
+    "painting_2_texture": "Texture",
+    "painting_2_shape": "Shape",
+    "painting_3_scored": "Scored",
+    "painting_3_red": "Red",
+    "painting_3_green": "Green",
+    "painting_3_blue": "Blue",
+    "painting_3_purple": "Purple",
+    "painting_3_silver": "Silver",
+    "painting_3_hue": "Hue",
+    "painting_3_tone": "Tone",
+    "painting_3_texture": "Texture",
+    "painting_3_shape": "Shape",
+    "ach_max_all_cards": "Max Ribbons from All 4 Cards"
+  },
+  "x-field-groups": {
+    "Painting 1": [
+      "painting_1_scored",
+      "painting_1_red",
+      "painting_1_green",
+      "painting_1_blue",
+      "painting_1_purple",
+      "painting_1_silver",
+      "painting_1_hue",
+      "painting_1_tone",
+      "painting_1_texture",
+      "painting_1_shape"
+    ],
+    "Painting 2": [
+      "painting_2_scored",
+      "painting_2_red",
+      "painting_2_green",
+      "painting_2_blue",
+      "painting_2_purple",
+      "painting_2_silver",
+      "painting_2_hue",
+      "painting_2_tone",
+      "painting_2_texture",
+      "painting_2_shape"
+    ],
+    "Painting 3": [
+      "painting_3_scored",
+      "painting_3_red",
+      "painting_3_green",
+      "painting_3_blue",
+      "painting_3_purple",
+      "painting_3_silver",
+      "painting_3_hue",
+      "painting_3_tone",
+      "painting_3_texture",
+      "painting_3_shape"
+    ],
+    "Achievements": ["ach_max_all_cards"]
+  },
+  "x-achievements": [
+    {
+      "slug": "ach_all_conditions",
+      "name": "Jack of All Trades",
+      "description": "Meet all 4 scoring conditions with 1 painting",
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "all_of",
+            "conditions": [
+              { "type": "boolean_equals", "key": "painting_1_scored", "value": true },
+              { "type": "integer_at_most", "key": "painting_1_silver", "value": 0 }
+            ]
+          },
+          {
+            "type": "all_of",
+            "conditions": [
+              { "type": "boolean_equals", "key": "painting_2_scored", "value": true },
+              { "type": "integer_at_most", "key": "painting_2_silver", "value": 0 }
+            ]
+          },
+          {
+            "type": "all_of",
+            "conditions": [
+              { "type": "boolean_equals", "key": "painting_3_scored", "value": true },
+              { "type": "integer_at_most", "key": "painting_3_silver", "value": 0 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ach_4_silver_painting",
+      "name": "Hidden Gem",
+      "description": "Score 4+ silver ribbons with 1 painting",
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          { "type": "integer_at_least", "key": "painting_1_silver", "value": 4 },
+          { "type": "integer_at_least", "key": "painting_2_silver", "value": 4 },
+          { "type": "integer_at_least", "key": "painting_3_silver", "value": 4 }
+        ]
+      }
+    },
+    {
+      "slug": "ach_7_ribbons_painting",
+      "name": "Masterpiece",
+      "description": "Score 7+ ribbons with 1 painting",
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "sum_at_least",
+            "keys": ["painting_1_red", "painting_1_green", "painting_1_blue", "painting_1_purple"],
+            "value": 7
+          },
+          {
+            "type": "sum_at_least",
+            "keys": ["painting_2_red", "painting_2_green", "painting_2_blue", "painting_2_purple"],
+            "value": 7
+          },
+          {
+            "type": "sum_at_least",
+            "keys": ["painting_3_red", "painting_3_green", "painting_3_blue", "painting_3_purple"],
+            "value": 7
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ach_5_same_element",
+      "name": "Elemental Master",
+      "description": "Have 5 of the same element on 1 painting",
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          { "type": "integer_at_least", "key": "painting_1_hue", "value": 5 },
+          { "type": "integer_at_least", "key": "painting_1_tone", "value": 5 },
+          { "type": "integer_at_least", "key": "painting_1_texture", "value": 5 },
+          { "type": "integer_at_least", "key": "painting_1_shape", "value": 5 },
+          { "type": "integer_at_least", "key": "painting_2_hue", "value": 5 },
+          { "type": "integer_at_least", "key": "painting_2_tone", "value": 5 },
+          { "type": "integer_at_least", "key": "painting_2_texture", "value": 5 },
+          { "type": "integer_at_least", "key": "painting_2_shape", "value": 5 },
+          { "type": "integer_at_least", "key": "painting_3_hue", "value": 5 },
+          { "type": "integer_at_least", "key": "painting_3_tone", "value": 5 },
+          { "type": "integer_at_least", "key": "painting_3_texture", "value": 5 },
+          { "type": "integer_at_least", "key": "painting_3_shape", "value": 5 }
+        ]
+      }
+    },
+    {
+      "slug": "ach_max_all_cards",
+      "name": "Critical Acclaim",
+      "description": "Get max ribbons from all 4 scoring cards",
+      "condition": { "type": "boolean_equals", "key": "ach_max_all_cards", "value": true }
+    },
+    {
+      "slug": "ach_7_silver",
+      "name": "Rogue Artist",
+      "description": "Score 7+ silver ribbons",
+      "condition": { "type": "integer_at_least", "key": "silver_ribbons", "value": 7 }
+    },
+    {
+      "slug": "ach_14_ribbons",
+      "name": "Ribbon Hunter",
+      "description": "Score 14+ ribbons",
+      "condition": {
+        "type": "sum_at_least",
+        "keys": ["red_ribbons", "green_ribbons", "blue_ribbons", "purple_ribbons"],
+        "value": 14
+      }
+    },
+    {
+      "slug": "ach_40_points",
+      "name": "Point Collector",
+      "description": "Score 40+ points",
+      "condition": { "type": "integer_at_least", "key": "score", "value": 40 }
+    },
+    {
+      "slug": "ach_47_points",
+      "name": "Master Artist",
+      "description": "Beat the designer's top score (47)",
+      "condition": { "type": "integer_at_least", "key": "score", "value": 47 }
+    }
+  ],
   "properties": {
     "players": {
       "items": {
