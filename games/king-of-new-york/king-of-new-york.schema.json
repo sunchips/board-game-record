@@ -1,6 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "King of New York — Base",
+  "x-elimination": true,
+  "x-field-labels": { "vp": "Victory Points", "statue_of_liberty": "Statue of Liberty" },
   "properties": {
     "players": {
       "items": {
