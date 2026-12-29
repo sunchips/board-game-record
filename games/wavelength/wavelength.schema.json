@@ -1,6 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Wavelength — Base",
+  "x-teams": true,
+  "x-field-labels": { "rounds_psychic": "Rounds as Psychic" },
   "properties": {
     "players": {
       "items": {
