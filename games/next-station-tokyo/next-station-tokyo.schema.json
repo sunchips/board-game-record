@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Next Station: Tokyo — Base",
+  "x-year-published": 2023,
   "properties": {
     "players": {
       "items": {
