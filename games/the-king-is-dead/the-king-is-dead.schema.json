@@ -1,6 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "The King Is Dead — Base",
+  "x-field-labels": {
+    "followers_welsh": "Welsh Followers",
+    "followers_scots": "Scots Followers",
+    "followers_english": "English Followers",
+    "regions_welsh": "Welsh Regions",
+    "regions_scots": "Scots Regions",
+    "regions_english": "English Regions"
+  },
   "properties": {
     "players": {
       "items": {
