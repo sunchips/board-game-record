@@ -22,7 +22,7 @@ A painting is scored as soon as it is completed. For every scoring card it satis
 | `paintings`                                                                  | int 0–3 | Paintings completed.                                                 |
 | `painting_N_scored`                                                          | bool    | Whether the painting scored.                                         |
 | `painting_N_red`, `painting_N_green`, `painting_N_blue`, `painting_N_purple` | int     | Ribbons that painting earned.                                        |
-| `painting_N_silver`                                                          | int 0–4 | Silver ribbons that painting earned.                                 |
+| `painting_N_silver`                                                          | int     | Silver ribbons that painting earned.                                 |
 | `painting_N_hue`, `painting_N_tone`, `painting_N_texture`, `painting_N_shape` | int    | Visible elements of each kind on that painting.                      |
 | `ach_…`                                                                      | bool    | Achievements, listed under `x-achievements` in the schema.           |
 
