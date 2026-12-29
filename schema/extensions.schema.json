@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Extension keys of a game schema",
+  "description": "Shape of the optional top-level x- keys in games/<game>/*.schema.json. tools/check_schemas.py applies it to every game schema and also checks that the keys they name exist. Records are never validated against these keys. See docs/SCHEMA.md.",
+  "type": "object",
+  "propertyNames": {
+    "if": { "pattern": "^x-" },
+    "then": {
+      "enum": [
+        "x-score-formula",
+        "x-display-name",
+        "x-year-published",
+        "x-teams",
+        "x-elimination",
+        "x-cooperative",
+        "x-required-variant-count",
+        "x-field-labels",
+        "x-field-groups",
+        "x-achievements"
+      ]
+    }
+  },
+  "properties": {
+    "x-score-formula": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "integer" }
+    },
+    "x-display-name": { "$ref": "#/$defs/text" },
+    "x-year-published": { "type": "integer" },
+    "x-teams": { "type": "boolean" },
+    "x-elimination": { "type": "boolean" },
+    "x-cooperative": { "type": "boolean" },
+    "x-required-variant-count": { "type": "integer", "minimum": 1 },
+    "x-field-labels": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/text" }
+    },
+    "x-field-groups": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/text" },
+      "additionalProperties": { "$ref": "#/$defs/keys" }
+    },
+    "x-achievements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "name", "description", "condition"],
+        "additionalProperties": false,
+        "properties": {
+          "slug": { "$ref": "#/$defs/text" },
+          "name": { "$ref": "#/$defs/text" },
+          "description": { "$ref": "#/$defs/text" },
+          "condition": { "$ref": "#/$defs/condition" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "keys": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string" }
+    },
+    "condition": {
+      "type": "object",
+      "required": ["type"],
+      "oneOf": [
+        {
+          "required": ["key", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "enum": ["integer_at_least", "integer_at_most"] },
+            "key": { "type": "string" },
+            "value": { "type": "integer" }
+          }
+        },
+        {
+          "required": ["keys", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "sum_at_least" },
+            "keys": { "$ref": "#/$defs/keys" },
+            "value": { "type": "integer" }
+          }
+        },
+        {
+          "required": ["key", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "boolean_equals" },
+            "key": { "type": "string" },
+            "value": { "type": "boolean" }
+          }
+        },
+        {
+          "required": ["conditions"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "enum": ["any_of", "all_of"] },
+            "conditions": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/condition" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

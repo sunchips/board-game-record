@@ -172,6 +172,52 @@ When a game's scoring isn't expressible as a simple linear sum (Scythe's popular
 
 `x-score-formula` lives outside JSON Schema's standard vocabulary — the `x-` prefix marks it as an extension. JSON Schema validators ignore unknown top-level keywords, so schema validation is unaffected; only this repo's tooling reads the field.
 
+## Presentation keys — what the apps need to show a game
+
+A game schema may carry these optional top-level keys. The server reads them and returns them from `GET /api/games`, and the iOS app builds its form from that response, so a game added here works in the app without an app update. They never affect whether a record is valid.
+
+| Key                        | Type                       | Meaning                                                                                                   | When absent                                                             |
+| -------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `x-display-name`           | string                     | Name shown to players.                                                                                    | The part of `title` before ` — `.                                       |
+| `x-year-published`         | int                        | Publication year, copied into new records as `year_published`. A year in the folder name takes precedence. | No year.                                                                |
+| `x-teams`                  | bool                       | Show a team number per player.                                                                            | `false`                                                                 |
+| `x-elimination`            | bool                       | Show an "eliminated" switch per player.                                                                   | `false`                                                                 |
+| `x-cooperative`            | bool                       | One shared result, won or lost by everybody. See _Cooperative games_.                                     | `false`                                                                 |
+| `x-required-variant-count` | int                        | Exactly this many `variants` must be chosen (Canvas: 4 scoring cards).                                    | Any number.                                                             |
+| `x-field-labels`           | `{key: label}`             | Label of an `end_state` key.                                                                              | Words of the key, capitalised: `fief_vp` → "Fief VP".                   |
+| `x-field-groups`           | `{group name: [keys]}`     | Fields shown together under a heading.                                                                    | Ungrouped.                                                              |
+| `x-achievements`           | array                      | Achievements a player can earn. See below.                                                                | None.                                                                   |
+
+Fields appear in the order of `propertyNames.enum`. Only write a label where the derived one is wrong. A key without a `minimum` may go negative.
+
+`x-field-labels` and `x-field-groups` may also appear in a variant schema, for the keys that variant adds; the other keys describe the whole game and belong in the base schema. The app does not offer `end_state` keys that only a variant adds yet, because `GET /api/games` lists the base schema's keys.
+
+### `x-achievements`
+
+Each entry has a `slug`, `name`, `description` and `condition`. The slug must also be a boolean `end_state` key, because the result is stored there. A condition is one of:
+
+| `type`                                | Other members              | True when                                                       |
+| ------------------------------------- | -------------------------- | --------------------------------------------------------------- |
+| `integer_at_least`, `integer_at_most` | `key`, `value`             | The integer is ≥ or ≤ `value`. A missing key counts as 0.       |
+| `sum_at_least`                        | `keys`, `value`            | The integers add up to at least `value`.                        |
+| `boolean_equals`                      | `key`, `value`             | The flag equals `value`. A missing key counts as `false`.       |
+| `any_of`, `all_of`                    | `conditions`               | At least one, or all, of the nested conditions are true.        |
+
+```json
+{
+  "slug": "ach_40_points",
+  "name": "Point Collector",
+  "description": "Score 40+ points",
+  "condition": { "type": "integer_at_least", "key": "score", "value": 40 }
+}
+```
+
+The app works achievements out itself and does not show them as form fields. The exception is an achievement whose condition reads its own slug: nothing else can tell whether it was earned, so the player gets a switch for it.
+
+App versions that don't know a condition type keep the game and leave that achievement alone, so a new type can be added to `schema/extensions.schema.json` and the app in either order.
+
+`tools/check_schemas.py` checks all of these keys, including `x-score-formula`, against `schema/extensions.schema.json`, and that every key they name exists.
+
 ## Example record
 
 A Catan-style record, with scoring components only (no `vp` — derived from the base schema's `x-score-formula`):
