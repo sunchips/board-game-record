@@ -8,6 +8,7 @@
     "largest_army": 2,
     "dev_card_vp": 1
   },
+  "x-field-labels": { "dev_card_vp": "VP Dev Cards" },
   "properties": {
     "players": {
       "items": {
